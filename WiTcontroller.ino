@@ -3061,7 +3061,7 @@ String getDisplayLocoString(int multiThrottleIndex, int index) {
     for (int i = 0; i < maxRoster; i++) {
       if (String(rosterAddress[i]) == locoNumber) {
         if (rosterName[i] != "") {
-          #ifdef USE_BATTERY_TEST 
+          #if USE_BATTERY_TEST 
           locoNumber = rosterName[i].substring(0, 18);
           #else
           locoNumber = rosterName[i];
@@ -4112,10 +4112,10 @@ void writeOledArray(bool isThreeColums, bool isPassword, bool sendBuffer, bool d
   }
 
   if (drawTopLine) {
-    u8g2.drawHLine(0,11,u8g2.getDisplayWidth()-2);
+    u8g2.drawHLine(0,11,128);
     writeOledBattery();
   }
-  u8g2.drawHLine(0,51,u8g2.getDisplayWidth()-2);
+  u8g2.drawHLine(0,51,128);
 
   if (sendBuffer) u8g2.sendBuffer();					// transfer internal memory to the display
   // debug_println("writeOledArray(): end ");
