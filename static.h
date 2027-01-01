@@ -1,4 +1,4 @@
-const String appVersion = "v1.117";
+const String appVersion = "v1.128";
 #ifndef CUSTOM_APPNAME
    const String appName = "WiTcontroller";
 #else
@@ -61,11 +61,11 @@ const String appVersion = "v1.117";
     #define KEYPAD_COLUMN_PINS { 4, 0, 2}
 #endif
 
-char keys[ROW_NUM][COLUMN_NUM] = {KEYPAD_KEYS};
-byte pin_rows[ROW_NUM]      = KEYPAD_ROW_PINS; // GIOP19, GIOP18, GIOP5, GIOP17 connect to the row pins
-byte pin_column[COLUMN_NUM] = KEYPAD_COLUMN_PINS;   // GIOP16, GIOP4, GIOP0 connect to the column pins
+// char keys[ROW_NUM][COLUMN_NUM] = {KEYPAD_KEYS};
+// byte pin_rows[ROW_NUM]      = KEYPAD_ROW_PINS; // GIOP19, GIOP18, GIOP5, GIOP17 connect to the row pins
+// byte pin_column[COLUMN_NUM] = KEYPAD_COLUMN_PINS;   // GIOP16, GIOP4, GIOP0 connect to the column pins
 
-Keypad keypad = Keypad( makeKeymap(keys), pin_rows, pin_column, ROW_NUM, COLUMN_NUM );
+// Keypad keypad = Keypad( makeKeymap(keys), pin_rows, pin_column, ROW_NUM, COLUMN_NUM );
 
 #ifndef KEYPAD_DEBOUNCE_TIME
     #define KEYPAD_DEBOUNCE_TIME 10
@@ -103,28 +103,28 @@ Keypad keypad = Keypad( makeKeymap(keys), pin_rows, pin_column, ROW_NUM, COLUMN_
    #define MENU_TEXT_SHOW_DIRECT               "                  # Show Direct"
 #endif
 #ifndef MENU_TEXT_ROSTER
-   #define MENU_TEXT_ROSTER                    "* Cancel      0-9      #Pg"
+   #define MENU_TEXT_ROSTER                    "* Cancel      0-?      #Pg"
 #endif
 #ifndef MENU_TEXT_TURNOUT_LIST
-   #define MENU_TEXT_TURNOUT_LIST              "* Cancel      0-9      #Pg"
+   #define MENU_TEXT_TURNOUT_LIST              "* Cancel      0-?      #Pg"
 #endif
 #ifndef MENU_TEXT_ROUTE_LIST
-   #define MENU_TEXT_ROUTE_LIST                "* Cancel      0-9      #Pg"
+   #define MENU_TEXT_ROUTE_LIST                "* Cancel      0-?      #Pg"
 #endif
 #ifndef MENU_TEXT_FUNCTION_LIST
-   #define MENU_TEXT_FUNCTION_LIST             "* Cancel      0-9      #Pg"
+   #define MENU_TEXT_FUNCTION_LIST             "* Cancel      0-?      #Pg"
 #endif
 #ifndef MENU_TEXT_SELECT_WIT_SERVICE
-   #define MENU_TEXT_SELECT_WIT_SERVICE        "0-4 * Refrsh # Entry E.btn OFF"
+   #define MENU_TEXT_SELECT_WIT_SERVICE        "0-? * Refrsh # Entry E.btn OFF"
 #endif
 #ifndef MENU_TEXT_SELECT_WIT_ENTRY
-   #define MENU_TEXT_SELECT_WIT_ENTRY          "0-9   * Back  # Go   E.btn OFF"
+   #define MENU_TEXT_SELECT_WIT_ENTRY          "0-?   * Back  # Go   E.btn OFF"
 #endif
 #ifndef MENU_TEXT_SELECT_SSIDS
-   #define MENU_TEXT_SELECT_SSIDS              "0-9     # Search      E.btn OFF"
+   #define MENU_TEXT_SELECT_SSIDS              "0-?     # Search      E.btn OFF"
 #endif
 #ifndef MENU_TEXT_SELECT_SSIDS_FROM_FOUND
-   #define MENU_TEXT_SELECT_SSIDS_FROM_FOUND   "0-4    9 List  # Pg   E.btn OFF"
+   #define MENU_TEXT_SELECT_SSIDS_FROM_FOUND   "0-?    * List  # Pg   E.btn OFF"
 #endif
 #ifndef MENU_TEXT_ENTER_SSID_PASSWORD
    #define MENU_TEXT_ENTER_SSID_PASSWORD       "E Chrs  E.btn Slct  # Go  * Bck"
@@ -147,6 +147,7 @@ const String menu_text[14] = {
   MENU_TEXT_ENTER_SSID_PASSWORD
 };
 
+const int menu_blank =                   -1;
 const int menu_menu =                     0;
 const int menu_menu_hash_is_functions =   1;
 const int menu_finish =                   2;
@@ -172,6 +173,13 @@ const int last_oled_screen_extra_submenu =    6;
 const int last_oled_screen_all_locos =        7;
 const int last_oled_screen_edit_consist =     8;
 const int last_oled_screen_direct_commands =  9;
+const int last_oled_screen_wit_servers     = 10;
+const int last_oled_screen_ssids_found_list= 11;
+const int last_oled_screen_ssids_listed    = 12;
+const int last_oled_screen_ssids_browsing  = 13;
+const int last_oled_screen_ssids_not_found = 14;
+const int last_oled_screen_ssids_connecting= 15;
+const int last_oled_screen_enter_password  = 16;
 
 typedef enum ShowBattery {
     NONE = 0,
@@ -612,6 +620,9 @@ const int glyph_speed_step = 0x00d6;
 #ifndef TOGGLE_DIRECTION_ON_ENCODER_BUTTON_PRESSED_WHEN_STATIONAY
    #define TOGGLE_DIRECTION_ON_ENCODER_BUTTON_PRESSED_WHEN_STATIONAY true
 #endif
+#ifndef ENCODER_INVERT_ROTATION_WHEN_REVERSED
+   #define ENCODER_INVERT_ROTATION_WHEN_REVERSED false
+#endif
 // speed increase for each click of the encoder 
 #ifdef SPEED_STEP
   const int speedStep = SPEED_STEP;
@@ -656,7 +667,7 @@ const int glyph_speed_step = 0x00d6;
   const bool speedDisplayAs0to28 = false;
 #endif
 
-String witServerIpAndPortEntryMask = "###.###.###.###:#####";
+// String witServerIpAndPortEntryMask = "###.###.###.###:#####";
 
 #ifndef DEFAULT_IP_AND_PORT 
   #define DEFAULT_IP_AND_PORT ""
@@ -678,18 +689,40 @@ const char ssidPasswordBlankChar = 164;
 #ifndef FONT_DEFAULT
    #define FONT_DEFAULT u8g2_font_NokiaSmallPlain_te
 #endif
+#ifndef FONT_LARGE_LOCOS
+   #define FONT_LARGE_LOCOS u8g2_font_6x13_tf
+#endif
+
 #define FONT_FUNCTION_INDICATORS u8g2_font_tiny_simon_tr
 #define FONT_THROTTLE_NUMBER u8g2_font_neuecraft_tr
 #ifndef FONT_PASSWORD
    #define FONT_PASSWORD u8g2_font_9x15_tf
 #endif
-#define FONT_SPEED u8g2_font_profont29_mr
+#define FONT_SPEED u8g2_font_profont29_mn
 #ifndef FONT_DIRECTION
    #define FONT_DIRECTION u8g2_font_neuecraft_tr
 #endif
 // #define FONT_TRACK_POWER u8g2_font_profont10_tf
 #define FONT_NEXT_THROTTLE u8g2_font_6x12_m_symbols
 #define FONT_GLYPHS u8g2_font_open_iconic_all_1x_t
+
+#ifndef USE_LARGER_FONT_FOR_LOCOS
+   #define USE_LARGER_FONT_FOR_LOCOS false
+#endif
+
+#if USE_LARGER_FONT_FOR_LOCOS
+   #define BASELINE_FUNCTIONS_Y 15
+   #define BASELINE_SPEED_Y 46
+   #define BASELINE_DIRECTION_Y 38
+#else
+   #define BASELINE_FUNCTIONS_Y 12
+   #define BASELINE_SPEED_Y 45
+   #define BASELINE_DIRECTION_Y 36
+#endif
+
+// *******************************************************************************************************************
+
+#define OLED_TEXT_MAX_LINES 33
 
 // *******************************************************************************************************************
 
@@ -719,8 +752,16 @@ const char ssidPasswordBlankChar = 164;
   #define AUTO_CONNECT_TO_FIRST_DEFINED_SERVER false
 #endif
 
+#ifndef AUTO_CONNECT_TO_ANY_DEFINED_SERVER
+  #define AUTO_CONNECT_TO_ANY_DEFINED_SERVER false
+#endif
+
+#if AUTO_CONNECT_TO_ANY_DEFINED_SERVER && AUTO_CONNECT_TO_FIRST_DEFINED_SERVER
+  #warning "AUTO_CONNECT_TO_ANY_DEFINED_SERVER and AUTO_CONNECT_TO_FIRST_DEFINED_SERVER are both set. AUTO_CONNECT_TO_FIRST_DEFINED_SERVER is ignored."
+#endif
+
 #ifndef AUTO_CONNECT_TO_FIRST_WITHROTTLE_SERVER
-  #define AUTO_CONNECT_TO_FIRST_WITHROTTLE_SERVER true
+  #define AUTO_CONNECT_TO_FIRST_WITHROTTLE_SERVER false
 #endif
 
 #ifndef OUTBOUND_COMMANDS_MINIMUM_DELAY
@@ -874,6 +915,19 @@ const char ssidPasswordBlankChar = 164;
     #define HASH_SHOWS_FUNCTIONS_INSTEAD_OF_KEY_DEFS false  // default if not defined in config_buttons.h
 #endif
 
+#ifndef SHOW_LONGER_FUNCTION_LABELS
+    #define SHOW_LONGER_FUNCTION_LABELS false  // default if not defined in config_buttons.h
+#endif
+
+#ifndef HIDE_FUNCTION_NUMBERS_WITH_LABELS
+    #define HIDE_FUNCTION_NUMBERS_WITH_LABELS false  // default if not defined in config_buttons.h
+#endif
+
+#ifndef SHOW_LONGER_ROUTE_AND_TURNOUT_LABELS
+    #define SHOW_LONGER_ROUTE_AND_TURNOUT_LABELS false  // default if not defined in config_buttons.h
+#endif
+
+
 #ifndef MAX_THROTTLES
     #define MAX_THROTTLES 2  // default if not defined in config_buttons.h
 #endif
@@ -892,13 +946,13 @@ const char ssidPasswordBlankChar = 164;
     #include <Wire.h>                      // add to include path [Arduino install]\hardware\arduino\avr\libraries\Wire\src
 #endif
 
-// U8g2 Constructor List (Frame Buffer)
-// you can overide this in config_buttons.h     DO NOT CHANGE IT HERE
-#ifndef OLED_TYPE
-    U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE, /* clock=*/ 22, /* data=*/ 23);
-#else
-    OLED_TYPE
-#endif
+// // U8g2 Constructor List (Frame Buffer)
+// // you can overide this in config_buttons.h     DO NOT CHANGE IT HERE
+// #ifndef OLED_TYPE
+//     U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE, /* clock=*/ 22, /* data=*/ 23);
+// #else
+//     OLED_TYPE
+// #endif
 
 // *******************************************************************************************************************
 // Additional / optional commands
@@ -1213,6 +1267,9 @@ const char ssidPasswordBlankChar = 164;
 #ifndef USE_BATTERY_SLEEP_AT_PERCENT
    #define USE_BATTERY_SLEEP_AT_PERCENT 0
 #endif
+#ifndef BATTERY_SHOW_RANDOM_TEST_VALUE
+   #define BATTERY_SHOW_RANDOM_TEST_VALUE false
+#endif
 
 // ***************************************************
 //  ESPmDNS problem
@@ -1352,7 +1409,7 @@ const char ssidPasswordBlankChar = 164;
 #endif
 
 #ifndef GUEST_MODE_ALLOW_NEXT_THROTTLE
-   #define GUEST_MODE_ALLOW_NEXT_THROTTLE true
+   #define GUEST_MODE_ALLOW_NEXT_THROTTLE false
 #endif
 
 // ***************************************************
@@ -1361,3 +1418,38 @@ const char ssidPasswordBlankChar = 164;
 #ifndef SPEED_ZERO_ON_DIRECTION_CHANGE
    #define SPEED_ZERO_ON_DIRECTION_CHANGE false
 #endif
+
+#ifndef MAX_DCC_ADDRESS 
+   #define MAX_DCC_ADDRESS  10239
+#endif
+
+// ***************************************************
+// Screen positioning
+
+#define SCREEN_128_64 0 // normal orientation
+#define SCREEN_64_128 1 // 90 degree rotation
+
+#ifndef SCREEN_SIZE
+   #define SCREEN_SIZE SCREEN_128_64
+#endif
+
+#if (SCREEN_SIZE == SCREEN_128_64)
+  #include "screen-profiles/128-64.h"
+#else
+   #include "screen-profiles/64-128.h"
+#endif
+
+#define TARGET_UI_OLED 0 // oled screen
+
+#ifndef TARGET_UI
+  #define TARGET_UI TARGET_UI_OLED
+  #define TARGET_UI_FILE "src/ui/oled_ui.h"
+#endif
+
+// ***************************************************
+// menu scrolling refresh variables
+
+#define SCROLLING_MENU_REFRESH_PERIOD 400 // milliseconds
+// multipliers - times the refresh period - negative number.
+#define SCROLLING_MENU_INITIAL_WAIT (-4L)
+#define SCROLLING_MENU_SECOND_WAIT (-2L)

@@ -2,12 +2,21 @@
 // DO NOT alter this file
 // 
 
-#define maxFoundWitServers 5     // must be 5 for the moment
+#define maxFoundWitServers 10
 #define maxFoundSsids 60     // must be a multiple of 5
 #define maxRoster 70     // must be a multiple of 10
 #define maxTurnoutList 60     // must be a multiple of 10
 #define maxRouteList 60     // must be a multiple of 10
 
+#if WITCONTROLLER_DEBUG == 0
+ #define debug_print(params...) Serial.print(params)
+ #define debug_println(params...) do { Serial.print(params); Serial.print(" ("); Serial.print(millis()); Serial.println(")"); } while (0)
+ #define debug_printf(params...) Serial.printf(params)
+#else
+ #define debug_print(...)
+ #define debug_println(...)
+ #define debug_printf(...)
+#endif
 
 extern int keypadUseType;
 extern int encoderUseType;
@@ -15,9 +24,12 @@ extern int encoderUseType;
 extern bool menuCommandStarted;
 extern String menuCommand;
 extern bool menuIsShowing;
+extern bool menuIsScrollingPossible;
+extern bool forceScrollThisPage;
 
 extern String oledText[];
 extern bool oledTextInvert[];
+extern String oledTextMenuOptions;
 
 extern int currentSpeed[];
 extern Direction currentDirection[];
@@ -104,12 +116,13 @@ extern int currentThrottleIndex;
 
 // function prototypes
 
-void displayUpdateFromWit(void);
+void displayUpdateFromWit(int multiThrottleIndex);
 void ssidsLoop(void);
 void browseSsids(void);
 void selectSsidFromFound(int);
 void getSsidPasswordAndWitIpForFound(void);
 void enterSsidPassword(void);
+void showListOfFoundSsids(void);
 void showListOfSsids(void);
 void selectSsid(int);
 void connectSsid(void);
@@ -137,9 +150,14 @@ void additionalButtonLoop(void);
 
 void doLabeledButton(bool, int);
 bool guestModeButtonsCheck(void);
+bool guestModeAllowsAdditionalButton(int);
 
 void setup(void);
 void loop(void);
+
+void checkMenuScrollingRefreshCounters();
+void resetMenuScrollingRefreshCounters();
+void resetMenuScrollingMenuOptionsRefreshCounter();
 
 void doKeyPress(char, bool);
 void doDirectCommand (char, bool);
@@ -157,14 +175,22 @@ void speedEstop(void);
 void speedDown(int, int);
 void speedUp(int, int);
 void speedSet(int, int);
+int getDisplaySpeed(int);
+void stealLoco(int, String);
+void toggleLocoFacing(int, String);
+int getLocoFacing(int, String);
+String getDisplayLocoString(int, int);
 void releaseAllLocos(int);
+void releaseOneLoco(int, String);
+void releaseOneLocoByIndex(int, int);
+void toggleDropBeforeAquire();
 void toggleAdditionalMultiplier(void);
 void toggleHeartbeatCheck(void);
 void toggleDirection(int);
 void changeDirection(int, Direction);
 
-void doDirectFunction(int, bool);
-void doDirectFunction(int, bool, bool force);
+void doDirectFunction(int multiThrottleIndex, int functionNumber, bool pressed);
+void doDirectFunction(int multiThrottleIndex, int functionNumber, bool pressed, bool force);
 void doFunction(int, int, bool);
 void doFunction(int, int, bool, bool force);
 
@@ -177,43 +203,55 @@ void nextThrottle(void);
 void reconnect(void);
 void setLastServerResponseTime(bool);
 
+void showRosterList(String);
 void selectRoster(int);
+
+void showTurnoutList(String, TurnoutAction);
 void selectTurnoutList(int, TurnoutAction);
+
+void showRouteList(String);
 void selectRouteList(int);
+
+void showFunctionList(String);
 void selectFunctionList(int);
+
 void selectEditConsistList(int);
+
+String getDisplayLocoString(int multiThrottleIndex, int index);
+
+int getDisplaySpeed(int multiThrottleIndex);
 
 // *********************************************************************************
 //  oLED functions
 // *********************************************************************************
 
-void setAppnameForOled(void);
+void setAppNameInOledText(void);
+void setAppNameInOledText(bool);
 void receivingServerInfoOled(int, int);
 void setMenuTextForOled(int);
 void refreshOled();
-void writeOledFoundSSids(String);
-void writeOledRoster(String);
-void writeOledTurnoutList(String, TurnoutAction);
-void writeOledRouteList(String);
-void writeOledFunctionList(String);
-void writeOledEnterPassword(void);
-void writeOledMenu(String, bool);
-void writeOledAllLocos(bool);
-void writeOledEditConsist();
-void writeHeartbeatCheck(void);
-void writeOledGuestMode(void);
-void writeOledSpeed(void);
-void writeOledSpeedStepMultiplier();
-void writeOledBattery();
-void writeOledFunctions(void);
-void writeOledArray(bool, bool);
-void writeOledArray(bool, bool, bool);
-void writeOledArray(bool, bool, bool, bool);
-void clearOledArray();
-void writeOledDirectCommands(void);
 
-void deepSleepStart();
+void clearOledArray();
+
+// *********************************************************************************
+
+void deepSleepStart(void);
 void deepSleepStart(int);
+
+// *********************************************************************************
+// utility 
 
 char getMultiThrottleChar(int);
 int getMultiThrottleIndex(char);
+
+String getDots(int howMany);
+
+String collapseSpaces(String str);
+
+// *********************************************************************************
+
+extern String serverType;
+
+extern String broadcastMessageText;
+extern long broadcastMessageTime;
+extern long lastReceivingServerDetailsTime;

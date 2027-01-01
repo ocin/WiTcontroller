@@ -1,6 +1,10 @@
 # WiTcontroller
 
-A WiTcontroller is a simple DIY, handheld controller that talks to a WiThrottle Server (JMRI, DCC-EX EX-CommandStation, Digitrax LnWi and many others) using the WiThrottle protocol to control DCC model trains. 
+<img src="images/witcontroller_icon.png" width="50" style="float:right;" />
+
+A WiTcontroller is a simple DIY, handheld controller that talks to a WiThrottle Server (JMRI, DCC-EX EX-CommandStation, Digitrax LnWi and many others) using the WiThrottle protocol to control DCC model trains.
+
+([A clean web page version of this readme is available here.](https://flash62au.github.io/WiTcontroller/))
 
 > [See full change log/ version history](change_log.md)
 
@@ -8,11 +12,11 @@ A WiTcontroller is a simple DIY, handheld controller that talks to a WiThrottle 
 
 ## Why WiTcontroller?
 
-<img src="images/petegsx_version.png" width="150" style="float:right;"></img>
+<img src="images/petegsx_version.png" width="150" style="float:right;" />
 
 There are a number of excellent DIY DCC controllers available, but most require a lot of components and a lot of soldering.  I wanted to create the simplest possible controller so that it would be as easy (as possible) to make one.
 
-In its basic form, the WiTcontroller uses only four components plus a battery.  You can even put it together without soldering, though I don't recommend that for long term use.
+In its basic form, the WiTcontroller uses only four components plus a battery. (With the combined oLED and rotary encoder boards you can reduce that to three components.) You can even put it together without soldering, though I don't recommend that for long term use.
 
 While the basic form is simple, the design is flexible and you can add several additional components if you wish.
 
@@ -28,7 +32,7 @@ While the basic form is simple, the design is flexible and you can add several a
 >
 > * 'WiThrottle' is a trademark owned by Brett Hoffman. It is also an iOS app developed by Brett Hoffman.
 > * The 'WiThrottle protocol' is a communications protocol developed by Brett Hoffman.  It is used by **WiTcontroller**, JMRI, Engine Driver, the WiThrottle app plus a number of other apps and DCC Command Stations. References in this document to a 'WiThrottle Server', refer to any server that can communicate using the 'WiThrottle protocol'.
- 
+
 ---
 
 ## Index / Contents
@@ -42,6 +46,10 @@ While the basic form is simple, the design is flexible and you can add several a
 * [Contact Me](#contact-me) <br/> <br/>
 * [Modifying the code](#modifying-the-code)
 * [Change Log](#change-log)
+
+## Donations
+
+[Donations are gratefully accepted](https://ko-fi.com/flash62au) though Ko-Fi.
 
 <br/>
 <hr style="border: none; height: 4px; background-color: #007bff; border-radius: 2px;">
@@ -72,44 +80,47 @@ While the basic form is simple, the design is flexible and you can add several a
 
 ### Required Components
 
-1. **WeMos Lite LOLIN32**  (ESP32 Arduino with LiPo charger) ([Example](https://www.ebay.com.au/itm/284800618644?hash=item424f709094:g:-soAAOSwHslfC9ce&frcectupt=true)) 
+1. **WeMos Lite LOLIN32**  (ESP32 Arduino with LiPo charger) ([Example](https://www.ebay.com.au/itm/284800618644?hash=item424f709094:g:-soAAOSwHslfC9ce&frcectupt=true))
 
     Note: *Any ESP32 will work but the pinouts may need to be adjusted, and a separate LiPo charger may be required*
 
 > [!CAUTION]
-> I have reports of some of the versions of this board with the USB-C connectors having problems with the WiFi.  Some are clearly fine, but others are not. I am still investigating this, but I would recommend avoiding the USB-C version for now.
+> I have reports of some of the versions of this board with the USB-C connectors having problems with the WiFi.  Some are clearly fine, but others are not.
 
-2. **3x4 Keypad**  ([Example](https://www.jaycar.com.au/12-key-numeric-keypad/p/SP0770?pos=2&queryId=20aedf107668ad42c6fe1f8b7f7a9ca7)) 
+2. **3x4 Keypad**  ([Example](https://www.jaycar.com.au/12-key-numeric-keypad/p/SP0770?pos=2&queryId=20aedf107668ad42c6fe1f8b7f7a9ca7))
 
     Notes:
 
-    * Alternately a 4x4 keypad can also be used (see optional components below)
+    * Alternately a 4x4 keypad can also be used ([see optional components below](#optional-use-of-4x4-keypad))
     * Different keypad manufacturers may arrange the pins on the base of the keypad differently.*** See notes in the [Default Pins for the keypads](#default-pins-for-the-keypads) section below.
 
-3. **KY-040 Rotary Encoder Module** ([Example](https://www.aliexpress.com/item/1005003946689694.html?albagn=888888&&src=google&albch=search&acnt=479-062-3723&isdl=y&aff_short_key=UneMJZVf&albcp=21520181724&albag=168529973707&slnk=&trgt=dsa-1464330247393&plac=&crea=707854323770&netw=g&device=c&mtctp=&memo1=&albbt=Google_7_search&aff_platform=google&gad_source=1&gclid=Cj0KCQjwiOy1BhDCARIsADGvQnBPdlEVLYbYnLoOnN1p2bdjte0jYmInrgFD0WG16aF3GZtvrWTb6o0aAo8VEALw_wcB&gclsrc=aw.ds)) 
+3. **KY-040 Rotary Encoder Module** ([Example](https://www.aliexpress.com/item/1005003946689694.html?albagn=888888&&src=google&albch=search&acnt=479-062-3723&isdl=y&aff_short_key=UneMJZVf&albcp=21520181724&albag=168529973707&slnk=&trgt=dsa-1464330247393&plac=&crea=707854323770&netw=g&device=c&mtctp=&memo1=&albbt=Google_7_search&aff_platform=google&gad_source=1&gclid=Cj0KCQjwiOy1BhDCARIsADGvQnBPdlEVLYbYnLoOnN1p2bdjte0jYmInrgFD0WG16aF3GZtvrWTb6o0aAo8VEALw_wcB&gclsrc=aw.ds))
 
     Notes:
 
     *The **EC11 rotary encoder** will also work, but requires a small configuration change in ``config_buttons.h`` (see below)*
 
+    **Optional** The boards that combine an oLED with a rotary encoder can be used instead of the two individual components. ([Example](https://www.temu.com/au/0-96-1-3-inch-oled-display-driver-module--with-ec11-rotary--module-iic-interface-g-605791377543962.html?_oak_mp_inf=EJqm997s3okBGiA0MDQ2YmZmYzkxYWM0ZTA4OTBiZTk5ZmE1NWVlY2E3YSCJgM35mjQ%3D&top_gallery_url=https%3A%2F%2Fimg.kwcdn.com%2Fproduct%2Ffancy%2Ff06379d1-0b45-45a8-9264-10699608a2d5.jpg&spec_gallery_id=605791377543962&refer_page_sn=10009&freesia_scene=2&_oak_freesia_scene=2&_oak_rec_ext_1=NTYw&search_key=OLED%20Display%20Module%20With%20encoder&refer_page_el_sn=200049&ab_scene=1&refer_page_name=search_result&refer_page_id=10009_1793940410469_t5yf76ln96&_x_sessn_id=y3lai9j7l9))
+
 4. **OLED Display** 0.96" 128x64 I2C IIC SSD1306 ([Example](https://www.ebay.com.au/itm/273746192621?ssPageName=STRK%3AMEBIDX%3AIT&_trksid=p2060353.m2749.l2649))
 
     Notes:
 
-    * *The code for the one of the common 1.3" displays is also included (see below).*
-    * *Some OLED displays up to 2.4 inch will also work (see below)*
+    * *The code for the one of the common 1.3" displays is also included ([see below](#optional-use-of-different-oled-displays)).*
+    * *Some OLED displays up to 2.4 inch will also work ([see below](#optional-use-of-different-oled-displays))*
 
-5. **Polymer Lithium Ion Battery LiPo** 400mAh (or larger) 3.7V 502535 JST Connector. ([500mAh Example](https://www.ebay.com.au/itm/133708965793?hash=item1f21ace7a1:g:tlwAAOSwfORgYqYK)) 
+    **Optional** The boards that combine an oLED with a rotary encoder can be used instead of the two individual components. ([Example](https://www.temu.com/au/0-96-1-3-inch-oled-display-driver-module--with-ec11-rotary--module-iic-interface-g-605791377543962.html?_oak_mp_inf=EJqm997s3okBGiA0MDQ2YmZmYzkxYWM0ZTA4OTBiZTk5ZmE1NWVlY2E3YSCJgM35mjQ%3D&top_gallery_url=https%3A%2F%2Fimg.kwcdn.com%2Fproduct%2Ffancy%2Ff06379d1-0b45-45a8-9264-10699608a2d5.jpg&spec_gallery_id=605791377543962&refer_page_sn=10009&freesia_scene=2&_oak_freesia_scene=2&_oak_rec_ext_1=NTYw&search_key=OLED%20Display%20Module%20With%20encoder&refer_page_el_sn=200049&ab_scene=1&refer_page_name=search_result&refer_page_id=10009_1793940410469_t5yf76ln96&_x_sessn_id=y3lai9j7l9))
 
+5. **Polymer Lithium Ion Battery LiPo** 400mAh (or larger) 3.7V 502535 JST Connector. ([500mAh Example](https://www.ebay.com.au/itm/133708965793?hash=item1f21ace7a1:g:tlwAAOSwfORgYqYK))
 
     Notes:
 
     * Any capacity battery will work. A 400mAh will give about 6 hours of run time.*
-    
-> [!CAUTION]
-> *I have found that some batteries come with the positive and negative leads the other way around to the terminals on the ESP32.* **Check they are correct before plugging it in!** <br/> <br/> The polarity of the battery is easy to swap, by getting a knife blade under the small tabs on the plastic connector and pulling each male socket out. Take extreme care. **DO NOT SHORT THE TERMINALS.**
 
-6. **A Case to put it in**. Links to a few different designs are below, but any box will do. My case was 3d printed for me (see below).
+> [!CAUTION]
+> *I have found that some batteries come with the positive and negative leads the other way around to the terminals on the ESP32.* **Check they are correct before plugging it in!** <br/> <br/> The polarity of the battery is easy to swap, by getting a knife blade under the small tabs on the plastic connector and pulling each female socket out. Take extreme care. **DO NOT SHORT THE TERMINALS.**
+
+6. **A Case to put it in**. [Links to a few different designs](#case-variationsoptions) are below, but any box will do. My case was 3d printed for me ([see below](#case)).
 
 7. **A Knob** ([Example](https://www.jaycar.com.au/35mm-knob-matching-equipment-style/p/HK7766?pos=7&queryId=cbd19e2486968bca41273cc2dbce54a4&sort=relevance))
 
@@ -119,13 +130,17 @@ While the basic form is simple, the design is flexible and you can add several a
 
 9. *Optional:* **A power switch**. Push button or toggle. <br/> The battery in WiTcontroller will last a week or two in deep sleep, but you may wish to add a power switch on the positive feed of the battery if you expect to leave it unused for long periods.
 
-10. *Optional:* You can use a **4x4 keypad** instead of the 3x4 keypad. <br/> Note: You will need to make a small configuration change in ``config_buttons.h`` for this to work correctly.
+10. *Optional:* You can use a **4x4 keypad** instead of the 3x4 keypad. <br/> Note: You will need to make a [small configuration change](#optional-use-of-4x4-keypad) in ``config_buttons.h`` for this to work correctly.
 
 11. *Optional:* Up to eleven (11) additional **push buttons** can be added directly to the ESP32, each with their own independent commands. ([Example](https://www.jaycar.com.au/red-miniature-pushbutton-spst-momentary-action-125v-1a-rating/p/SP0710))
 
 12. *Optional:* **A 1.3" or 2.4" OLED Display** (128x64) can be used instead of the 0.96" OLED Display 128x64 ([Example](https://www.aliexpress.com/item/32683094040.html?spm=a2g0o.order_list.order_list_main.110.25621802jRBB7y)) Note: You will need to make a minor change in the config file for this to work correctly.
 
-13. *Optional:* Though not recommended, it is possible to use a **Potentiometer** instead of the Rotary Encoder for throttle control.  The code supports it if you make the appropriate configuration changes in ``config_buttons.h``.   However this has had only limited testing. <br/> This is documented to some degree in [config_buttons_example.h](config_buttons_example.h) if you wish to try it.
+13. *Optional* The boards that combine an oLED with a rotary encoder can be used instead of the two individual components. ([Example](https://www.temu.com/au/0-96-1-3-inch-oled-display-driver-module--with-ec11-rotary--module-iic-interface-g-605791377543962.html?_oak_mp_inf=EJqm997s3okBGiA0MDQ2YmZmYzkxYWM0ZTA4OTBiZTk5ZmE1NWVlY2E3YSCJgM35mjQ%3D&top_gallery_url=https%3A%2F%2Fimg.kwcdn.com%2Fproduct%2Ffancy%2Ff06379d1-0b45-45a8-9264-10699608a2d5.jpg&spec_gallery_id=605791377543962&refer_page_sn=10009&freesia_scene=2&_oak_freesia_scene=2&_oak_rec_ext_1=NTYw&search_key=OLED%20Display%20Module%20With%20encoder&refer_page_el_sn=200049&ab_scene=1&refer_page_name=search_result&refer_page_id=10009_1793940410469_t5yf76ln96&_x_sessn_id=y3lai9j7l9)) These also have the advantage of including two buttons that can make use of the 'Optional Additional buttons' feature of **WiTcontroller**.
+
+    Also see the [notes below](#rotated-display) if you wish to rotate the board/display 90 degrees.
+
+14. *Optional:* Though not recommended, it is possible to use a **Potentiometer** instead of the Rotary Encoder for throttle control.  The code supports it if you make the appropriate configuration changes in ``config_buttons.h``.   However this has had only limited testing. <br/> This is documented to some degree in [config_buttons_example.h](config_buttons_example.h) if you wish to try it.
 
 ### Pinouts
 
@@ -144,6 +159,10 @@ While the basic form is simple, the design is flexible and you can add several a
 *Pinouts for Optional Battery Monitor and Additional Buttons*
 ![Assembly diagram - Optional Battery Monitor and Additional Buttons](images/WiTcontroller%20-%20Optional%20battery%20monitor.png)
 
+*Pinouts for the Rotary Encoder + oLED combo board*
+![Assembly diagram - Rotary Encoder + oLED combo board](images/WiTcontroller%20-%20encoder%20oled%20combo.png)  
+Note: Support for a 90 degree rotated 128x64 display is available (i.e. 64x128)  See the [description below](#rotated-display).
+
 > [!WARNING]
 > *Different keypad manufacturers may arrange the pins on the base of the keypad differently to the examples above.* <br/> See notes in the [Default Pins for the keypads](#default-pins-for-the-keypads)  section below.
 
@@ -153,7 +172,7 @@ While the basic form is simple, the design is flexible and you can add several a
 
 #### Default ESP32 and WiTcontroller pins
 
-<details>
+<details markdown="1">
 
 <summary>Click to expand to see a table of the default pinouts</summary>
 
@@ -165,7 +184,7 @@ N/A  1
      2    C2     C2                             
 N/A  3                                     
      4    C0     C0                             
-     5                                  AB0     
+     5                                  AB0 ^    
 N/A  6                                      
 N/A  7                                      
 N/A  8                                      
@@ -175,7 +194,7 @@ N/A 11
     12                        DT               
     13                        SW               
     14                        CLK               
-    15                                  AB1     
+    15                                  AB1 ^    
     16     R3     R3                             
     17     R2     R2                             
     18     R1     R1                             
@@ -202,14 +221,16 @@ N/A 38
 VN  39                                  AB10*     
 
 * Requires an external pullup resistor
+^ Default pins for the two buttons on the combined encoder+oLED boards
 ```
+
 </details>
 
 <br />
 
 #### Default Pins for the keypads
 
-<details>
+<details markdown="1">
 
 <summary>Click to expand to see a table of the Default Pins for the keypads</summary>
 
@@ -233,14 +254,14 @@ So it is important to make sure the pins on the keypad are
 correctly identified and adjusted as needed.
 
 ```
- 
+
 </details>
 
 ---
 
 ### Case
 
-<img src="images/witcontroller1.jpg" width="300;"></img> <img src="images/witcontroller2.jpg" width="300;"></img>
+<img src="images/witcontroller1.jpg" width="300;" /> <img src="images/witcontroller2.jpg" width="300;" />
 
 My case was 3D Printed for me by peteGSX (See the [Thingiverse.](https://www.thingiverse.com/thing:5440351) )
 
@@ -249,146 +270,168 @@ My case was 3D Printed for me by peteGSX (See the [Thingiverse.](https://www.thi
 
 ---
 
-### Variations
+### Case Variations/Options
 
-<img src="images/sumner_version.png" width="300;"></img> <br/>
-See [*sumner* version](https://1fatgmc.com/RailRoad/DCC/WiTcontroller-Index.html).
+Below are some of the many cases that have been designed by other people for the WiTcontroller.
 
-<img src="images/syurev_case.png" height="300;"></img> <br/>
-syurev version. See [Thingiverse](https://www.thingiverse.com/thing:6541187) or [cults3d](https://cults3d.com/en/3d-model/gadget/case-for-dccexcontroller-witcontroller?srsltid=AfmBOor1vJFxJRlUXj0FpI2E6JM4anwHzLv4IxYo9wwbWouIjegVqiMr)
-
-<img src="images/railsnail_case.png" height="240;"></img> <br/>
-Railsnail version. See [RMweb](https://www.rmweb.co.uk/forums/topic/186297-project-a-witcontroller-wireless-throttle-to-control-my-dcc-ex-commandstation/).
-
-<img src="images/kees_case.png" height="300;"></img> <br/>
-kees version. See [printables](https://www.printables.com/model/907658-dccexcontroller-witcontroller).
-
-<img src="images/case_uknown.png" height="300;"></img> <br/>
-Unknown author. See [Thingiverse](https://makerworld.com/en/models/819825).
-
-<img src="images/gingerangles_version.png" height="300;"></img> <br/>
-*gingerangles* version with 2.4 inch screen...
-gingerangels can be contacted on the DCC-EX Discord server.
-[Discord Invite](https://discord.gg/8ghsjsBup8) - 
-[specific message](https://discord.com/channels/713189617066836079/735156882511102033/1316646832297742380)
-
-<img src="images/rdbnogueira_version.png" height="250;"></img> <br/> 
-rdbnogueira version. See [Thingiverse](https://www.thingiverse.com/thing:6956982)
-
-<img src="https://github.com/dvirgo62/Printed-case-for-witcontroller/blob/main/PXL_20250910_022436424.jpg?raw=true" height="300;"></img> <br/>
-David Virgo's version using the EC11 encoder. See [GitHub](https://github.com/dvirgo62/Printed-case-for-witcontroller?fbclid=IwY2xjawMyNLNleHRuA2FlbQIxMABicmlkETFTZ3RWbmRYck9MRENISVczAR7I770O70-brr0UWQ1O463MGa91Kf7WoZwbx85NPC72q69bG04gduhkIRDuFg_aem_znuhLVk6PxQxmlZntuLdAA)
-
-<img src="images/markwtech_case.jpg" height="200;"></img> <br/> 
-markwtech version. See [Thingiverse](https://www.thingiverse.com/thing:7029069)
-
-<img src="images/michael_tagg.png" height="200;"></img> <br/> 
-Michael Tagg version.
-
-<img src="images/driverd_variation.png" height="100;"></img> <br/> 
-DriverD's variation of the design. See [YouTube](https://youtu.be/i4kLNncoFLA?si=Nli4HzZWGFATpnhh)
-
+| | |
+| :--- | :---: |
+| <img src="images/sumner_version.png" width="300;" /> <br/> See [*sumner* version](https://1fatgmc.com/RailRoad/DCC/WiTcontroller-Index.html). | <img src="images/syurev_case.png" height="300;" /> <br/> syurev version. See [Thingiverse](https://www.thingiverse.com/thing:6541187) or [cults3d](https://cults3d.com/en/3d-model/gadget/case-for-dccexcontroller-witcontroller?srsltid=AfmBOor1vJFxJRlUXj0FpI2E6JM4anwHzLv4IxYo9wwbWouIjegVqiMr) |
+|<img src="images/railsnail_case.png" height="240;" /> <br/> Railsnail version. See [RMweb](https://www.rmweb.co.uk/forums/topic/186297-project-a-witcontroller-wireless-throttle-to-control-my-dcc-ex-commandstation/). | <img src="images/kees_case.png" height="250;" /> <br/> kees version. See [printables](https://www.printables.com/model/907658-dccexcontroller-witcontroller) |
+| <img src="images/case_uknown.png" height="250;" /> <br/> Unknown author. See [Thingiverse](https://makerworld.com/en/models/819825) | <img src="images/gingerangles_version.png" height="250;" /> <br/> *gingerangles* version with 2.4 inch screen... <br/> gingerangels can be contacted on the DCC-EX Discord server. <br /> [Discord Invite](https://discord.gg/8ghsjsBup8) - 
+[specific message](https://discord.com/channels/713189617066836079/735156882511102033/1316646832297742380) |
+| <img src="images/rdbnogueira_version.png" height="250;" /> <br/> rdbnogueira version. See [Thingiverse](https://www.thingiverse.com/thing:6956982) | <img src="https://github.com/dvirgo62/Printed-case-for-witcontroller/blob/main/PXL_20250910_022436424.jpg?raw=true" height="250;" /> <br/> David Virgo's version using the EC11 encoder. See [GitHub](https://github.com/dvirgo62/Printed-case-for-witcontroller?fbclid=IwY2xjawMyNLNleHRuA2FlbQIxMABicmlkETFTZ3RWbmRYck9MRENISVczAR7I770O70-brr0UWQ1O463MGa91Kf7WoZwbx85NPC72q69bG04gduhkIRDuFg_aem_znuhLVk6PxQxmlZntuLdAA) |
+| <img src="images/markwtech_case.png" height="200;" /> <br/> markwtech version. See [Thingiverse](https://www.thingiverse.com/thing:7029069) | <img src="images/michael_tagg.png" height="200;" /> <br/> Michael Tagg version |
+| <img src="images/driverd_variation.png" height="100;" /> <br/> DriverD's variation of the design. See [YouTube](https://youtu.be/i4kLNncoFLA?si=Nli4HzZWGFATpnhh) | <img src="images/kitcab.png" height="250;" /> <br/> Kit**Cab** version. Soon to be sold as a kit by [Beacon Models Ltd.](https://www.beacon-models.com/kitcab) |
+| <img src="images/jonathan_sauer_1.jpeg" height="150;" /> <img src="images/jonathan_sauer_2.png" height="150;" /> <br/>Jonathan Sauer's custom PCB version | <img src="images/jonathan_sauer_3.png" height="150;" /> <img src="images/jonathan_sauer_4.png" height="150;" /> <br/> <br/> |
 
 ---
 
 Some videos:
 
-* https://youtu.be/RKnhfBCP_SQ
-* https://www.youtube.com/shorts/1w7H2OvP8Jg
-* https://www.youtube.com/watch?v=Ga_80A6LwCI (Full assembly video by DriverD)
-* https://youtu.be/i4kLNncoFLA?si=bzF-ETGZtZM3IBoa (A variation by DriverD)
-* https://www.youtube.com/watch?v=cClRS21x_cc&t=4s  - A deconstructed view of a WiTcontroller in action
+* [https://youtu.be/RKnhfBCP_SQ](https://youtu.be/RKnhfBCP_SQ)
+* [https://www.youtube.com/shorts/1w7H2OvP8Jg](https://www.youtube.com/shorts/1w7H2OvP8Jg)
+* [https://www.youtube.com/watch?v=Ga_80A6LwCI](https://www.youtube.com/watch?v=Ga_80A6LwCI) (Full assembly video by DriverD)
+* [https://youtu.be/i4kLNncoFLA?si=bzF-ETGZtZM3IBoa](https://youtu.be/i4kLNncoFLA?si=bzF-ETGZtZM3IBoa) (A variation by DriverD)
+* [https://www.youtube.com/watch?v=cClRS21x_cc&t=4s](https://www.youtube.com/watch?v=cClRS21x_cc&t=4s)  - A deconstructed view of a WiTcontroller in action
 
 ---
 
-And for a very different take on what is possible by extending the design, have a look at: https://1fatgmc.com/RailRoad/DCC/HandCab-Index.html and at: https://1fatgmc.com/RailRoad/DCC/PhL%20Industries%20Cab%20Index.html
+And for a very different take on what is possible by extending the design, have a look at: [https://1fatgmc.com/RailRoad/DCC/HandCab-Index.html](HandCab) and at: [https://1fatgmc.com/RailRoad/DCC/PhL%20Industries%20Cab%20Index.html](PhL Industries Cab)
 
 <br/>
 <hr style="border: none; height: 4px; background-color: #007bff; border-radius: 2px;">
 
 ## Loading the code
 
-The instructions below are for using the **Arduino IDE** and **GitHub Desktop**.
+The instructions below are for using the **Arduino IDE** or **Visual Studio Code (VSC)**, plus **GitHub Desktop**.
 
-**Visual Studio Code (VSC)** can be used instead of the Arduino IDE, and is actually my preferred IDE, but no instructions are included here.  Contact me if you need assistance with VSC.
+**Visual Studio Code (VSC)** can be used instead of the Arduino IDE, and is actually my preferred IDE, but is a bit tricker to set up. Contact me if you need assistance with VSC.
 
-1. Download the **Arduino IDE**.
-    * Available from  https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE
+1. Choice of IDE
 
-2. Download the **esp32** *boards* in the Arduino IDE.
-    * Add the esp322 support with the following instructions:  (See here for detailed instructions:  https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/)
-        * In the Arduino IDE, go to *File* > *Preferences*
-        * Enter the following into the 'Additional Board Manager URLs' field:  https://dl.espressif.com/dl/package_esp32_index.json
-    * Then Use the *Boards Manager* in the *Arduino IDE* to install the esp32 board support
-        * *Tools* > *Board* > *Boards Manager*
-        * Search for "esp32" by Expressive Systems.  Install version 3.2.0 or later. Version 3.3.0 is recommended.  (Later versions work, but go back to this 3.2.0 if you have problems.) (Eralier versions work, but 3.2.0 or later is required if you want to use 2.4gHz WiFi channels greater than 10. See notes below. )
+    a. Using the **Arduino IDE**.
 
-3. Download or clone *this* repository. <br/> (Note: if you 'clone' initially, it is easier to receive updates to the code by doing a 'fetch' subsequently.  See Notes below.)
+    1. Download the **Arduino IDE**.
+        * Available from [https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE)
+
+    2. Download the **esp32** *boards* in the Arduino IDE.
+        * Add the esp322 support with the following instructions:  (See here for detailed instructions: [https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/](https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/ )
+            * In the Arduino IDE, go to *File* > *Preferences*
+            * Enter the following into the 'Additional Board Manager URLs' field:  [https://dl.espressif.com/dl/package_esp32_index.json](https://dl.espressif.com/dl/package_esp32_index.json)
+        * Then Use the *Boards Manager* in the *Arduino IDE* to install the esp32 board support
+            * *Tools* > *Board* > *Boards Manager*
+            * Search for "esp32" by Expressive Systems.  Install version 3.2.0 or later. Version 3.3.0 is recommended.  (Later versions work, but go back to this 3.2.0 if you have problems.) (Earlier versions work, but 3.2.0 or later is required if you want to use 2.4gHz WiFi channels greater than 10. See notes below. )
+
+    or
+
+    b. Using the **Visual Studio Code (VSC)**.
+
+    1. Download and install the latest version of [Visual Studio Code from Microsoft](https://code.visualstudio.com/) on your PC
+    2. Run VSCode and click on the 'extensions' icon on the left. Install "PlatformIO IDE for VSCode"  
+
+        <img src="images/vscode-pio.png" width="300" />
+
+    3. Once installed, select `PlatformIO` in the left menu
+    4. Select `Quick Access` -> `PIO Home` -> `Libraries` and install the libraries listed below for the Arduino IDE.
+    5. You should not need to install any boards, but if you do select `Quick Access` -> `PIO Home` -> `Boards` and install the boards listed below for the Arduino IDE.
+
+2. Download or clone *this* repository.  
+    (Note: if you 'clone' initially, it is easier to receive updates to the code by doing a 'fetch' subsequently.  See Notes below.)
     * Option - Clone - **First Time**  ***Recommended***
-       * Install *GitHub Desktop* from https://desktop.github.com/
+       * Install *GitHub Desktop* from [https://desktop.github.com/](https://desktop.github.com/)
        * Create a free account on GitHub and authorise the app to allow it to connect top GitHub
        * Select *file* -> *Clone Repository* - or 'Clone an repository from the internet' from the welcome page then select the 'URL' tab
-       * Enter *https://github.com/flash62au/WiTcontroller* as the URL
-       * Select a local folder to install it.  The default folder for the Arduino usually looks like "...<username>\Documents\Arduino\". (This is a good but not essential place to put it.)
+       * Enter *[https://github.com/flash62au/WiTcontroller](https://github.com/flash62au/WiTcontroller)* as the URL
+       * Select a local folder to install it.  The default folder for the Arduino usually looks like `...<username>\Documents\Arduino\`. (This is a good but not essential place to put it.)
        * Click *Clone*
        * **Subsequently**  (Anytime after the first 'clone')
          * click *Fetch Origin* and any changes to the code will be bought down to you PC, but your `config_buttons.h` and `config_network.h` will not be touched.
     * Option - Download ***Not Recommended***
-       * Open *https://github.com/flash62au/WiTcontroller*
-       * Click the green "Code" button and select download zip
-       * Extract the zip file to a local folder.  The default folder for the Arduino usually looks like "...<username>\Documents\Arduino\". This is a good, but not essential, place to put it.
+       * Open *[https://github.com/flash62au/WiTcontroller/releases](https://github.com/flash62au/WiTcontroller/releases)*
+       * Download the zip file from the latest release.
+       * Extract the zip file to a local folder.  The default folder for the Arduino usually looks like `...<username>\Documents\Arduino\`. This is a good, but not essential, place to put it.
 
-4. Load the needed libraries to your PC. <br/> These *MUST BE* loaded from the *Library Manager* in the *Arduino IDE*. 
-    * *U8g2lib.h* -  Search for "U8g2".   Install version 2.35.30 or later. <br/> (later versions should work, but go back to this 2.35.30 if you have problems.)
+3. Load the needed libraries to your PC.  
+    These *MUST BE* loaded from the *Library Manager* in the *Arduino IDE*,  
+    or from `PlatformIO` --> `Quick Access` -> `PIO Home` -> `Libraries` in VSC.
+    * *U8g2lib.h* -  Search for "U8g2".   Install version 2.35.30 or later.  
+    (later versions should work, but go back to this 2.35.30 if you have problems.)
     * *AiEsp32RotaryEncoder.h* - search for "Ai Esp32 Rotary Encoder".  Install Version 1.6
-    * *Keypad.h* - Search for "Keypad" by Mark Stanley.  Install version 3.1.1 or later. <br/> (later versions should work, but go back to this 3.1.1 if you have problems.)
-    * *WiThrottleProtocol.h* - Search for "WiThrottleProtocol" (not "WiThrottle").  Install the latest version available. <br/> (see *version notes* below for which versions of WiTcontroller require which versions of the library.)
+    * *Keypad.h* - Search for "Keypad" by Mark Stanley.  Install version 3.1.1 or later.  
+    (later versions should work, but go back to this 3.1.1 if you have problems.)
+    * *WiThrottleProtocol.h* - Search for "WiThrottleProtocol" (not "WiThrottle").  Install the latest version available.  
+    (see *version notes* below for which versions of WiTcontroller require which versions of the library.)  
+    Note:  
+    **DO NOT** download these libraries *directly*. Use the *Library Manager*.  
+    **DO NOT** put them in the WiTcontroller folder.
 
-      Note: <br/> **DO NOT** download these libraries *directly*. Use the *Library Manager*. <br/> **DO NOT** put them in the WiTcontroller folder.
+4. These should have been automatically installed when you downloaded the esp32 boards.  
+    *YOU SHOULD NOT NEED TO DO ANYTHING SPECIFIC TO GET THESE*
+    * *WiFi.h*  - [https://github.com/espressif/arduino-esp32/tree/master/libraries/WiFi](https://github.com/espressif/arduino-esp32/tree/master/libraries/WiFi)
+    * *ESPmDNS.h* - [https://github.com/espressif/arduino-esp32/blob/master/libraries/ESPmDNS](https://github.com/espressif/arduino-esp32/blob/master/libraries/ESPmDNS)
+    * *Preferences.h*  
+      Notes:  
+      **DO NOT** download these libraries *directly*. Use the *Boards Manager*.  
+      **DO NOT** put them in the WiTcontroller folder.  
+      These libraries do not appear in your list of libraries, but will be available to use regardless. (The files are actually buried away in a subfolder of the ESP32 Boards library.)
 
-5. These should have been automatically installed when you downloaded the esp32 boards. <br/> *YOU SHOULD NOT NEED TO DO ANYTHING SPECIFIC TO GET THESE*
-    * *WiFi.h*  - https://github.com/espressif/arduino-esp32/tree/master/libraries/WiFi
-    * *ESPmDNS.h* - https://github.com/espressif/arduino-esp32/blob/master/libraries/ESPmDNS
-    * *Preferences.h*
-
-      Notes: <br/> **DO NOT** download these libraries *directly*. Use the *Boards Manager*. <br/> **DO NOT** put them in the WiTcontroller folder. <br/> These libraries do not appear in your list of libraries, but will be available to use regardless. (The files are actually buried away in a subfolder of the ESP32 Boards library.)
-
-6. Copy and rename the two example config files. <br/> You will need to use a *File Manger* type of app on the PC to do this.
+5. Copy and rename the two example config files.  
+You will need to use a *File Manger* type of app on the PC to do this.
     * Copy ``config_network_example.h`` to a new file ``config_network.h``
     * Copy ``config_buttons_example.h`` to a new file ``config_buttons.h``
 
-      Alternately, you can use the experimental [configuration generator page](https://flash62au.github.io/WiTcontroller/config_buttons_generator.html) to create the ``config_buttons.h`` for you.
+      Alternately, you can use the experimental [button configuration generator page](https://flash62au.github.io/WiTcontroller/config_buttons_generator.html) to create the ``config_buttons.h`` for you.  
+      And the experimental [network configuration generator page](https://flash62au.github.io/WiTcontroller/config_network_generator.html) to create the ``config_network.h`` for you.  
+      Note:  
+      These new files are not included in the download, so that you can personalise your configuration without fear that your configurations will be overridden if you update (download again) the WiTcontroller code.
 
-      Note: <br/> These new files are not included in the download, so that you can personalise your configuration without fear that your configurations will be overridden if you update (download again) the WiTcontoller code.
+6. Open the folder
 
-7. Open the Arduino IDE and **THEN** find and open the ``WiTcontoller.ino`` file.
+    a. If using the Arduino IDE, Open the Arduino IDE and **THEN** find and open the ``WiTcontroller.ino`` **file**.  
+    Note:  
+    *If you open the file **from** the IDE*, rather then opening it from a File Manager, will automatically open *all the files in the WiTcontroller folder* in the IDE.
 
-      Note: <br/> *If you open the file **from** the IDE*, rather then opening it from a File Manager, will automatically open *all the files in the WiTcontroller folder* in the IDE.
+    Whereas, *if you open it from a File manger app* (by double clicking on it) only the file you selected will open.
 
-      Whereas, *if you open it from a File manger app* (by double clicking on it) only the file you selected will open.
+    or
 
-8. Edit your personal ``config_network.h`` file.
+    b. If using Visual Studio Code,  Open VSC and **THEN** find and open the ``WiTcontroller`` **folder**, not the WiTcontroller.ino.
+
+7. Edit your personal ``config_network.h`` file.
     * Edit it to include the network SSIDs you want to use.  (Not essential, but entering passwords via the encoder is tedious.)
 
-9. Edit your personal ``config_buttons.h`` file.
+8. Edit your personal ``config_buttons.h`` file.
     * Optionally, edit this to change the mapping of the keypad buttons to specific functions.
     * Optionally, edit this to configure the additional buttons (if you have included them) to specific functions.
-    * Optionally, edit this to change if you want the function buttons to display when you press #, instead of the default of showing the Key Definitions
-    * Optionally, change the language/localisation. <br/> See the [Languages / localisation](#languages-and-localisation) section below.
+    * Optionally, edit this to change if you want the Key Definitions to display when you press `#`, instead of the default of showing the function buttons labels.
+    * Optionally, change the language/localisation.  
+    See the [Languages / localisation](#languages-and-localisation) section below.
+    * etc.   <br/><br/>
+    See [Options and Extras](/#options-and-extras) below.
 
-10. Upload the sketch.  
-    * Select the board type as ``WEMOS LOLIN32 Lite`` in the *Arduino IDE*.
-    * Connect the board via USB and select the appropriate port in the *Arduino IDE*.
+9. ***Select the board type***
+    a. If using the Arduino IDE, select ``WEMOS LOLIN32 Lite``
+
+    or
+
+    b. If using Visual Studio Code, select the  `lolin32_lite` 'environment'.
+
+10. Connect the board via USB and ***select the appropriate port*** in the *Arduino IDE* or **VSC**.
+
+11. Upload the sketch.  
     * Click ``Upload`` **-->**
 
 ### Version Notes
 
-<details>
+<details markdown="1">
 
 <summary>Click to expand</summary>
 
-* WiTcontroller version 1.83 includes a new way to add additional buttons. (see below) The old way will continue to work, but conversion to the new format is recommended. <br/> This change allows up to a total of 11 additional buttons, but some of the extra pins may be in use for the 4x4 keypad, the battery test, etc.
+* WiTcontroller version 1.83 includes a new way to add additional buttons. (see below) The old way will continue to work, but conversion to the new format is recommended.
+This change allows up to a total of 11 additional buttons, but some of the extra pins may be in use for the 4x4 keypad, the battery test, etc.
 * WiTcontroller version 1.82 or later requires WiThrottleProtocol version 1.1.26 or later.
-* WiTcontroller version 1.73 or later is recommended to use WiThrottleProtocol version 1.1.25 or later to address a bug in heartbeat send, but only seen with JMRI WiThrottle .
+* WiTcontroller version 1.73 or later is recommended to use WiThrottleProtocol version 1.1.25 or later to address a bug in heartbeat send, but only seen with JMRI WiThrottle.
 * WiTcontroller version 1.66 or later requires WiThrottleProtocol version 1.1.24 or later.
 * WiTcontroller version 1.65 or later requires WiThrottleProtocol version 1.1.23 or later.
 * WiTcontroller version 1.57 or later requires WiThrottleProtocol version 1.1.20 or later for the E_STOP and E_STOP_CURRENT_LOCO to work correctly.
@@ -419,7 +462,7 @@ The instructions below are for using the **Arduino IDE** and **GitHub Desktop**.
 
 #### WiFi limitations
 
-The ESP32 *cannot use the 5gHz* frequencies.  It is limited to the 2.4gHz  frequencies.
+The ESP32 *cannot use the 5gHz* frequencies.  It is limited to the 2.4gHz frequencies.
 
 Using 2.4gHz Wifi channels beyond 10 (11-13) is problematic. I have added an experimental set of definitions in [config_network_example.h](config_network_example.h) that allow you to set the country code.  In theory this will allow the use of the additional channels, but requires the use the version 3.2.0 (or later) of the ESP32 board library.  This has had only minimal testing.
 
@@ -504,11 +547,7 @@ WiTcontroller:
 
 **ToDo:**
 
-* Speed button repeat (i.e. hold the keypad button down)
-* Deal with unexpected disconnects better
-  * automatic attempt to reconnect
-* Keep a list of IP addresses and ports if mDNS doesn't provide any
-* Additional translation files
+See [change log](change_log.md#todo).
 
 #### Command menu
 
@@ -534,7 +573,8 @@ WiTcontroller:
   * **8** = Track Power On/Off.
   * **9** = Extras. Followed by...
     * 0 then \# to toggle the action the the \# key does as a direct action, either to show the direct action key definitions, or the Function labels.  
-      * **1** to change the facing of locos in a consist.
+      * **1** to change the facing of the additional locos in a consist.
+        * The lead loco (0) isn't listed and can't be changed: the facing of the other locos is relative to it.
       * **3** to toggle the heartbeat check.
       * **4** to increase the number of available throttle (up to 6)
       * **5** to decrease the number of available throttle (down to 1)
@@ -553,7 +593,7 @@ Pressing the Encoder button while the ESP32 is in Deep Sleep will revive it.
 
 <br/>
 
-----
+<hr style="height: 1px;">
 
 ### Screens
 
@@ -573,6 +613,14 @@ Pressing the Encoder button while the ESP32 is in Deep Sleep will revive it.
 *WiThrottle Server List*<br />
 ![WiThrottle Server List](images/screenshots/wit_server_list.jpg)
 
+#### IP Address and Port Entry
+
+If no server is discovered, you will be asked to enter the IP address and port. It is entered as a 17 digit number without the full stops '.' and colon ':' (they will be displayed), and with leading zeros for each segment to make them 3 digits, and with leading zeros for the port to make it 5 digits
+
+e.g. `129.168.1.4:2560` would be entered as `19816800100402560`
+
+*Entering the IP address and Port*<br />
+![Enter Ip address and Port](images/screenshots/enter_ip_and_port.png)
 
 #### Throttle Screen
 
@@ -582,7 +630,9 @@ Pressing the Encoder button while the ESP32 is in Deep Sleep will revive it.
 *Throttle Screen - with locos selected on throttle 1 and throttle 2*<br />
 ![Throttle Screen](images/screenshots/throttle.jpg)
 
-```
+#### 128x64 (default layout)
+
+```console
 TT LLLL LLLL LLLL               BBBBB
 TT ----------------------------------
 f f f f f f f f f f f f f f f f f f f
@@ -592,6 +642,26 @@ G             SSSSS
 M             SSSSS              llll
 P  h                          d sss d
 -------------------------------------
+mmmmmmmmm
+```
+
+#### 64x128 (optional layout)
+
+```console
+TT LLLL LLLL LLLL
+TT ----------------
+f f f f f f f f f f
+f f f f f f f f f f
+       SSSSS
+       SSSSS
+       SSSSS
+       SSSSS
+       DDDDD
+       DDDDD
+G              1111   
+M           d sss d
+P  h          BBBBB
+-------------------
 mmmmmmmmm
 ```
 
@@ -618,7 +688,7 @@ mmmmmmmmm
 
 ![Direct Commands List](images/screenshots/direct_commands_list.jpg)
 
-----
+<hr style="height: 1px;">
 
 ### Default number key assignments (0-9)  (outside the menu)
 
@@ -701,6 +771,18 @@ Note: you need to edit ``config_buttons.h`` to alter these assignments   (copy `
 
 ## Options and Extras
 
+* [Rotary Encoder Options](https://flash62au.github.io/WiTcontroller/#rotary-encoder-sensitivity)
+* [Optional Extra Buttons](#optional-additional-buttons)
+* [oLED Display Options](#optional-use-of-different-oled-displays)
+* [Optional Potentiometer](#optional-use-of-a-potentiometer-pot-instead-of-the-encoder-for-the-throttle)
+* [Optional 4x4 keypad](#optional-use-of-4x4-keypad)
+* [Optional Battery Charge Level](#optional-use-of-a-voltage-divider-to-show-the-battery-charge-level)
+* [Optional Actions at Start Up](#optional-startup-commands)
+* [Optional Guest Mode](#optional-guest-mode)
+* [User Defined Commands and Menus](#additionaloptional-user-defined-commands)
+* [WiFi Options](#automatic-connection-to-a-wifi-network)
+* [Languages and Localisation](#languages-and-localisation)
+
 ### Rotary Encoder 'sensitivity'
 
 If you find that moving the encoder very slightly flicks the speed or the selected option back and forward, try adjusting this define by uncommenting (removing the ``//``) following line in your ``config_buttons.h`` and changing the value. (Decrease the value to make it less sensitive. Increase the value to make it more.)
@@ -740,12 +822,27 @@ If you wish to increase speed by rotating the encoder in the opposite direction 
 
 <hr style="height: 1px;">
 
+### Optional use of a EC11 rotary encoder (with no physical resistor pullups) in place of the KY040 encoder module
+
+Internal GPIO pullups required if the hardware build utilises a bare EC11 rotary encoder in place of a KY040 encoder module. (The encoder module has physical pullups fitted)
+
+``#define EC11_PULLUPS_REQUIRED         true``
+
+If the ``EC11_PULLUPS_REQUIRED`` is set to ``false`` a KY040 module used in hardware build OR bare EC11 used but with physical pullup resistors.
+
+If the ``EC11_PULLUPS_REQUIRED`` is set to ``true`` an EC11 used for hardware build WITHOUT any physical pullups, GPIO pullups will ne enabled in main.
+
+The default is ``false``.
+
+<hr style="height: 1px;">
+
 ### Optional Additional Buttons
 
 The way to add additional buttons changed in version 1.83.  The old way will continue to work but only the new way is described here.
 
 To use the new format:
-*  ``USE_NEW_ADDITIONAL_BUTTONS_FORMAT`` must be set to ``true``
+
+* ``USE_NEW_ADDITIONAL_BUTTONS_FORMAT`` must be set to ``true``
 * ``NEW_MAX_ADDITIONAL_BUTTONS`` must be set to the number of buttons you want to use.  This **must** be ``1`` or more. never 0.
 
 Then the following lists MUST have the same number of elements as NEW_MAX_ADDITIONAL_BUTTONS.
@@ -804,13 +901,13 @@ This has the general form ``NEW_ADDITIONAL_BUTTON_TYPE{val0, val1, .. val10, up-
 
 See additional information in [config_button_example.h](config_buttons_example.h).
 
-<details>
+<details markdown="1">
 
 <summary>Example - Click to expand</summary>
 
 The following example is for 5 additional buttons, one of which requires the external pullup resister.
 
-```
+```c++
 #define USE_NEW_ADDITIONAL_BUTTONS_FORMAT true
 #define NEW_MAX_ADDITIONAL_BUTTONS 5
 #define NEW_ADDITIONAL_BUTTON_ACTIONS {\
@@ -843,9 +940,13 @@ The following example is for 5 additional buttons, one of which requires the ext
                         }
 ```
 
-Which is exactly the same as...
+> *NOTE*
+> * The last **entry** in each array does not have the comma `,` after it.  
+> * The last **line** of each array does not have the backslash `\` after it. <br/> The backslash is a line continuation marker. i.e. It tells the compiler the treat the *next* line as a continuation of the *current* line.  It must be the last character on the line.
 
-```
+Which is exactly the same as if each array was defined on a single line...
+
+```c++
 #define USE_NEW_ADDITIONAL_BUTTONS_FORMAT true
 #define NEW_MAX_ADDITIONAL_BUTTONS 5
 #define NEW_ADDITIONAL_BUTTON_ACTIONS {E_STOP,CUSTOM_4,FUNCTION_2,FUNCTION_3,FUNCTION_4}
@@ -863,29 +964,19 @@ Which is exactly the same as...
 
 <hr style="height: 1px;">
 
-### Optional use of a EC11 rotary encoder (with no physical resistor pullups) in place of the KY040 encoder module
-
-Internal GPIO pullups required if the hardware build utilises a bare EC11 rotary encoder in place of a KY040 encoder module. (The encoder module has physical pullups fitted)
-
-``#define EC11_PULLUPS_REQUIRED         true``
-
-If the ``EC11_PULLUPS_REQUIRED`` is set to ``false`` a KY040 module used in hardware build OR bare EC11 used but with physical pullup resistors.
-
-If the ``EC11_PULLUPS_REQUIRED`` is set to ``true`` an EC11 used for hardware build WITHOUT any physical pullups, GPIO pullups will ne enabled in main.
-
-The default is ``false``.
-
-<hr style="height: 1px;">
-
 ### Optional use of different OLED displays
 
 WitController will support any OLED display with a resolution of 128x64 that is supported by the U8g2 library.  This include displays up to 2.4 inch.
 
-The complete list is available here: https://github.com/olikraus/u8g2/wiki/u8g2setupcpp
+The complete list of constructors is available here: [https://github.com/olikraus/u8g2/wiki/u8g2setupcpp](https://github.com/olikraus/u8g2/wiki/u8g2setupcpp)
 
-The ``OLED_TYPE`` define will need to be updated to whatever display you have
+The ``OLED_TYPE`` define will need to be updated to the correct constructor for whatever display you have.
 
- This is one of the common .9 inch OLED displays (and also for a common 2.4 inch) and is included by default
+> [!IMPORTANT]
+> The constructor needed depends on the hardware that the manufacturer used in the oLED, not the size of the oLED. As a result it can sometimes be a bit of guess work as to which constructor you should use.  
+Try one, and if you see any graphical glitches, try a different one.
+
+This is one of the common .9 inch OLED displays (and also for a common 2.4 inch) and is included by default
 
 ``#define OLED_TYPE U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE, /* clock=*/ 22, /* data=*/ 23);``
 
@@ -893,11 +984,36 @@ This is one of the common 1.3 inch OLED displays
 
 ``#define OLED_TYPE U8G2_SH1106_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE, /* clock=*/ 22, /* data=*/ 23);``
 
-This one works with a 2.42 inch SSD1309 based oLED
+This one works with some 2.42 inch SSD1309 based oLED.
 
 ``#define OLED_TYPE U8G2_SSD1309_128X64_NONAME2_F_HW_I2C u8g2(U8G2_R0, /* reset=*/ U8X8_PIN_NONE, /* clock=*/ 22, /* data=*/ 23);``
 
+(Note that some 2.42 inch oLEDs seem to work better with the default .9 inch constructor.)
+
 See [config_buttons_example.h](config_buttons_example.h) for more information.
+
+Rotation Reference:
+
+* `U8G2_R0`: No rotation (Landscape)
+* `U8G2_R1`: 90 degrees clockwise (Portrait)
+* `U8G2_R2`: 180 degrees clockwise (Inverted Landscape)
+* `U8G2_R3`: 270 degrees clockwise (Inverted Portrait)
+
+<hr style="height: 1px;">
+
+### Rotated Display
+
+<img src="images/combined-oled-and-encoder.png" width="150" style="float:right;" />
+
+Support for a 90 degree rotated 128x64 display is available (i.e. 64x128)
+To use it, select an appropriate rotated u8g2 display constructor above and add/uncomment the following line  
+``#define SCREEN_SIZE SCREEN_64_128``
+
+This can be useful for the boards that combine an oLED, Rotary Encoder and two buttons, so that the encoder is in the middle of the physical enclosure/case.
+
+<br/>
+
+<br/>
 
 <hr style="height: 1px;">
 
@@ -919,23 +1035,39 @@ The pot can be set to have 8 defined 'notches' (the default) or just a linear va
 
 If you want to have the 8 notches:
 
-a) You must define the values the pot will send at each of 8 points - ``THROTTLE_POT_NOTCH_VALUES``.  Note that you should avoid the value zero (0) for notch zero.  Use at least 1 instead.
+* You must define the values the pot will send at each of 8 points - ``THROTTLE_POT_NOTCH_VALUES``.  Note that you should avoid the value zero (0) for notch zero.  Use at least 1 instead.
 
   The example values above are useble for a 10k ohm pot but any value pot can be used. Just adjust the numbers.
 
-b) You must define what speed should be sent for each notch - ``THROTTLE_POT_NOTCH_SPEEDS``
+* You must define what speed should be sent for each notch - ``THROTTLE_POT_NOTCH_SPEEDS``
 
 If you want a linear speed instead of notches:
 
-a) You must define the values the pot will send at at zero throw and full throw in the first and last of the 8 values in ``THROTTLE_POT_NOTCH_VALUES``.  The other values will be ignored but you still need to include 8 values.  (They can be zero.)  Note that you should avoid the value zero (0) for notch zero.  Use at least 1 instead.
+* You must define the values the pot will send at at zero throw and full throw in the first and last of the 8 values in ``THROTTLE_POT_NOTCH_VALUES``.  The other values will be ignored but you still need to include 8 values.  (They can be zero.)  Note that you should avoid the value zero (0) for notch zero.  Use at least 1 instead.
 
-Sumner Patterson has developed an app to help find the appropriate pot values for the ``THROTTLE_POT_NOTCH_VALUES``.
+Sumner Patterson has developed an app to help find the appropriate pot values for the ``THROTTLE_POT_NOTCH_VALUES``.  Contact me for me details.
+
+<hr style="height: 1px;">
+
+### Optional use of 4x4 keypad
+
+By default the code assumes you have a 3x4 keypad. You can use a 4x4 keypad by uncommenting the following defines in `config_buttons.h` and, if needed, altering the pins used.
+
+```cpp
+#define ROW_NUM     4
+#define COLUMN_NUM  4
+#define KEYPAD_KEYS {'1', '2', '3', 'A'},  {'4', '5', '6', 'B'},  {'7', '8', '9', 'C'},  {'*', '0', '#', 'D'}
+#define KEYPAD_ROW_PINS    {19, 18, 17, 16}
+#define KEYPAD_COLUMN_PINS {4, 0, 2, 33}
+```
+
+As the 4x4 keypad uses two additional pins, you lose the optional use of two of the additional (optional) buttons, however you gain 4 keys that you can assign commands to.
 
 <hr style="height: 1px;">
 
 ### Optional use of a voltage divider to show the battery charge level
 
-See diagram above for how to wire in the volage divider.  47k resistors are used, but this can be varied as long as the output to the pin is limited to below 3.3v. See additional information related to the Pangodream Library that WiTcontroller uses here... https://www.pangodream.es/tag/18650-ion-li
+See diagram above for how to wire in the volage divider.  47k resistors are used, but this can be varied as long as the output to the pin is limited to below 3.3v. See additional information related to the Pangodream Library that WiTcontroller uses here... [https://www.pangodream.es/tag/18650-ion-li](https://www.pangodream.es/tag/18650-ion-li)
 
 The diagram has the voltage divider spliced into battery leads, but you can solder the positive in to the back of the battery connector (on the ESP32) if you prefer. The ground can be taken from any ground pin.
 
@@ -957,23 +1089,23 @@ If the battery does not show 100% when plugged into the charger, you may need to
   
   ``#define WITCONTROLLER_DEBUG    0``
 
-  a) **Make sure your battery is fully charged** first! <br/>
-  b) Upload the code WiTcontroller code if you have not already done so.  <br/>
-  c) Open the serial monitor.  <br/>
-  d) Wait. (Don't connect to a WiThrottle server.) <br/>
+  a) **Make sure your battery is fully charged** first!  
+  b) Upload the code WiTcontroller code if you have not already done so.  
+  c) Open the serial monitor.  
+  d) Wait. (Don't connect to a WiThrottle server.)  
   You will see lines like...
 
-  ```
+  ```console
   BATTERY TestValue: 100 (10003)
   BATTERY lastAnalogReadValue: 2491 (10003)
   BATTERY If Battery full, BATTERY_CONVERSION_FACTOR should be: 1.69 (10014)
   ```
 
-  Let it run for a while. <br/>
-  e) Note one of the recommended values (it will vary a bit) and enter it into the define in your ``config_buttons.h`` <br/>
-  f) Re-upload code and connect to a server <br/>
-  g) Confirm that the battery reads 100% (repeat if not) <br/>
-  h) Run the WiTcontroller on battery for few hours and confirm the battery level is droping at an expected rate.  <br/>
+  Let it run for a while.  
+  e) Note one of the recommended values (it will vary a bit) and enter it into the define in your ``config_buttons.h``  
+  f) Re-upload code and connect to a server  
+  g) Confirm that the battery reads 100% (repeat if not)  
+  h) Run the WiTcontroller on battery for few hours and confirm the battery level is droping at an expected rate.  
       (adjust the conversion factor if not.)
 
 *To show the calculated percentage*, set the following to ``true`` The default is ``false``.
@@ -1062,6 +1194,10 @@ Optionally allow access to the other throttles (NEXT_THROTTLE). Defaults to fals
 
 ``#define GUEST_MODE_ALLOW_NEXT_THROTTLE true``
 
+Optionally limit which *additional buttons* work in guest mode, by listing their pin numbers. If not defined, all *additional buttons* work. Use ``{-1}`` to block all of them. The activation/deactivation buttons can always do that, listed or not. A NEXT_THROTTLE button also needs ``GUEST_MODE_ALLOW_NEXT_THROTTLE``.
+
+``#define GUEST_MODE_ALLOWED_BUTTON_PINS {5,15}``
+
 Note: Holding the guest mode activation mode buttons can currently be problematic if you have assigned custom menu commands (see below) to those buttons.  I am working on a solution for that.
 
 <hr style="height: 1px;">
@@ -1106,7 +1242,7 @@ By default only the first matching function will be activated. You can instead h
 
 Up to 11 custom Withrotle commands can be assigned to the additional buttons.
 
-These can be any legitimate WiThrottle protocol command enclosed in quotes or double quotes. refer to https://www.jmri.org/help/en/package/jmri/jmrit/withrottle/Protocol.shtml
+These can be any legitimate WiThrottle protocol command enclosed in quotes or double quotes. refer to [https://www.jmri.org/help/en/package/jmri/jmrit/withrottle/Protocol.shtml](https://www.jmri.org/help/en/package/jmri/jmrit/withrottle/Protocol.shtml)
 
 These are created by assing values to ``CUSTOM_COMMAND_1`` to ``CUSTOM_COMMAND_11``. e.g.
 
@@ -1142,6 +1278,20 @@ Note: Custom menu commands are fully disabled in guest mode.
 
 <hr style="height: 1px;">
 
+### Automatic connection to a WiFi network
+
+``#define AUTO_CONNECT_TO_FIRST_DEFINED_SERVER true``
+
+After the WiFi scan, automatically connect to the first SSID listed in your ``config_network.h``, if it is found. Otherwise the list of found SSIDs is shown. By default this option is disabled.
+
+``#define AUTO_CONNECT_TO_ANY_DEFINED_SERVER true``
+
+After the WiFi scan, automatically connect to the first of the SSIDs listed in your ``config_network.h``, in the order they are listed, that is found. For example, if the first SSID isn't in range but the second is, it connects to the second. If none is found, the list of found SSIDs is shown. This includes what ``AUTO_CONNECT_TO_FIRST_DEFINED_SERVER`` does, and takes precedence over it if both are set. By default this option is disabled.
+
+Neither option applies if ``BYPASS_WIFI_SCAN_ON_STARTUP`` is enabled, because there is no scan to find which SSIDs are in range.
+
+<hr style="height: 1px;">
+
 ### WiFi Scanning options
 
 ``#define USE_FAST_WIFI_SCAN_METHOD true``
@@ -1150,11 +1300,13 @@ To do a Fast Scan for SSIDs, uncomment or add the line above in your ``config_ne
 
 ``#define SORT_WIFI_NETWORKS true``
 
-The 'found' SSIDs will not be sorted by default (from version v1.98). To restore this feature, uncomment or add the line above in your ``config_network.h``.  If enabled, the SSIDs are sorted by signal strength. By default this option is disabled.
+The 'found' SSIDs will not be sorted by default (from version v1.98). They are listed in the order the scan returns them. To sort them, uncomment or add the line above in your ``config_network.h``. SSIDs listed in your ``config_network.h`` are then shown first, in the order they are listed there, followed by the rest by signal strength, strongest first. By default this option is disabled.
+
+Up to 60 'found' SSIDs are listed. If more are found, the weakest are left out, whether or not they are sorted. SSIDs listed in your ``config_network.h`` are always kept.
 
 > [!NOTE]
 >
-> Sorting can't be used if the Fast Scan is enabled.
+> ``SORT_WIFI_NETWORKS`` also makes the throttle connect to the strongest access point when several share the same SSID (for example mesh networks), but only if Fast Scan is not enabled. With Fast Scan enabled, it connects to the first access point found. Sorting the list of 'found' SSIDs works with either scan method.
 
 ``#define BYPASS_WIFI_SCAN_ON_STARTUP true``
 
@@ -1202,7 +1354,7 @@ Je kunt ieder van deze vertalingen individueel overschrijven door het desbetreff
 
 <hr style="height: 1px;">
 
-#### Instructions for Chinese Translations - ###中文翻译说明
+#### Instructions for Chinese Translations - 中文翻译说明
 
 The file [language_chinese.h] contains Chinese translations (by Lin Huiyu).  
 
@@ -1246,6 +1398,10 @@ If you plan to modify the code to make you own version, it is recommended that y
 
 [Instructions on how to do so are here](forking.md).
 
+The most recent versions of **WiTcontroller** (v1.125+) have split out the code that actually writes to the screen. This is to 'hopefully' make it easier to add support for different types and sizes of screens.  The primary requirements are to set the defines `TARGET_UI` and `SCREEN_SIZE`. Then to create the appropriate `src/ui/ui...h` and `src/ui/ui...cpp` files to implement the `write..()` methods, and to create an appropriate screen definiton `.h` file (see the `screen-profiles` folder for examples).
+
+Note: This is currently still a work in progress.
+
 <hr style="border: none; height: 4px; background-color: #007bff; border-radius: 2px;">
 
 ## Change Log
@@ -1258,8 +1414,9 @@ If you plan to modify the code to make you own version, it is recommended that y
 
 I can be contacted by:
 
-a) Via email  ``akersp62 @ gmail.com``   *(remove the spaces)*
+* On the 'wifi-throttle' Channel on the **DCC-EX Discord** server https://discord.gg/8ghsjsBup8.  My handle is ``flash62au (Peter A)`` ***(Prefered)***  
+Discord is the best option for help/supprt as we can communicate in real-time.
 
-b) On the 'wifi-throttle' Channel on the **DCC-EX Discord** server https://discord.gg/8ghsjsBup8.  My handle is ``flash62au (Peter A)``
+* Via email  ``akersp62 @ gmail.com``   *(remove the spaces)*
 
-c) By creating an 'Issue' here on GitHub.  (Not recommended, but I will respond.)
+* By creating an 'Issue' here on GitHub.  (Not recommended, but I will respond.)
